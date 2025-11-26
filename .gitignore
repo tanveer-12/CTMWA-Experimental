@@ -5,3 +5,10 @@ results
 logs
 MVSA/
 MVSA-multiple.zip
+images/
+texts/
+sin-images/
+sin-texts/
+MVSA-Single.zip
+MVSA_Single/
+*.sh
