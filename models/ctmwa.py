@@ -49,24 +49,24 @@ class Ctmwa(BaseModel):
 
         parser.add_argument('--fusion_method', default='concat', type=str, choices=['concat', 'add', 'mul', 'tensor'])
         parser.add_argument('--cls_layers', type=str, default='64,64', help='256,128 for 2 layers with 256, 128 nodes respectively')
-        parser.add_argument('--output_dim', type=int, default=7, help='output classification. linear classification')
+        parser.add_argument('--output_dim', type=int, default=3, help='output classification. linear classification')
         parser.add_argument('--dropout_rate', type=float, default=0.3, help='rate of dropout')
         
         # Training Parameters.
         parser.add_argument('--batch_size', type=int, default=32, help='input batch size')
         
-        parser.add_argument('--niter', type=int, default=12, help='# of iter at starting learning rate')
-        parser.add_argument('--niter_decay', type=int, default=12, help='# of iter to linearly decay learning rate to zero')
+        parser.add_argument('--niter', type=int, default=10, help='# of iter at starting learning rate')
+        parser.add_argument('--niter_decay', type=int, default=10, help='# of iter to linearly decay learning rate to zero')
         parser.add_argument('--beta1', type=float, default=0.5, help='momentum term of adam')
         parser.add_argument('--num_heads', type=int, default=3, help='# of iter at starting learning rate')
 
-        parser.add_argument('--trans_tit', type=float, default=1.0, help='initial learning rate for adam')
+        parser.add_argument('--trans_tit', type=float, default=0.5, help='initial learning rate for adam')
         parser.add_argument('--trans_iti', type=float, default=0.05, help='initial learning rate for adam')
-        parser.add_argument('--trans_ti', type=float, default=4.0, help='initial learning rate for adam')
-        parser.add_argument('--trans_it', type=float, default=0.1, help='initial learning rate for adam')
+        parser.add_argument('--trans_ti', type=float, default=1.0, help='initial learning rate for adam')
+        parser.add_argument('--trans_it', type=float, default=2.0, help='initial learning rate for adam')
         
-        parser.add_argument('--lr', type=float, default=0.0005, help='initial learning rate for adam')
-        parser.add_argument('--inner_lr', type=float, default=0.005, help='initial learning rate for adam')
+        parser.add_argument('--lr', type=float, default=0.0007, help='initial learning rate for adam')
+        parser.add_argument('--inner_lr', type=float, default=0.004, help='initial learning rate for adam')
         parser.add_argument('--wnet_lr', type=float, default=0.0005, help='initial learning rate for adam')
         
         parser.add_argument('--lr_policy', type=str, default='linear', help='learning rate policy. [linear | step | plateau | cosine]')
@@ -354,3 +354,7 @@ class Ctmwa(BaseModel):
     def wnet_zero_grad(self):
         for m in self.wnet_models:
             getattr(self, m).zero_grad()
+
+
+# --wnet_lr=0.0005 --inner_lr=0.004 --lr=0.0007 
+#--trans_ti=1.0 --trans_it=2.0 --trans_tit=0.5 --trans_iti=0.05

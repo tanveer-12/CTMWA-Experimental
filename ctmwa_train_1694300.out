@@ -1,0 +1,31 @@
+
+-------------------------------------------------------------------------------------
+Execute command: python train.py --model=ctmwa --dataset=mvsa_mul --output_dim=3 --niter=10 --niter_decay=10 --batch_size=32
+
+-------------------------------------------------------------------------------------\n
+Expr Name: mvsa_mul_ctmwa
+model [Ctmwa] was created
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+---------- Networks initialized -------------
+[Network txt_encoder] Total number of parameters : 0.263 M
+[Network img2txt] Total number of parameters : 3.412 M
+[Network txt2img] Total number of parameters : 3.412 M
+[Network txt_neck] Total number of parameters : 0.664 M
+[Network img_neck] Total number of parameters : 0.664 M
+[Network net_fusion] Total number of parameters : 0.000 M
+[Network net_m_c] Total number of parameters : 0.034 M
+[Network net_t_c] Total number of parameters : 0.009 M
+[Network net_v_c] Total number of parameters : 0.009 M
+[Network txt_w_net] Total number of parameters : 0.132 M
+[Network img_w_net] Total number of parameters : 0.132 M
+-----------------------------------------------
